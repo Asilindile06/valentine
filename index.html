@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>Valentine's Day</title>
+
+    <style>
+      body {
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sa-serif;
+        background: pink;
+      }
+      .container {
+        text-align: center;
+      }
+
+      button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      #yes {
+        background-color: #ff4d6d;
+        color: white;
+        margin-right: 20px;
+      }
+
+      #no {
+        background-color: #555;
+        color: white;
+        position: absolute;
+      }
+
+      #message {
+        font-size: 30px;
+        color: #b30047;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Will you be my Valentine?</h1>
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+      <div id="message">Yay! Nobuhle is my Valentine! ❤️</div>
+    </div>
+
+    <script>
+      const noButton = document.getElementById("no");
+      const yesButton = document.getElementById("yes");
+      const message = document.getElementById("message");
+
+      noButton.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - noButton.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noButton.offsetHeight);
+        noButton.style.left = `${x}px`;
+        noButton.style.top = `${y}px`;
+      });
+
+      yesButton.addEventListener("click", () => {
+        message.style.display = "block";
+      });
+    </script>
+  </body>
+  <link rel="stylesheet" href="styles.css" />
+</html>
